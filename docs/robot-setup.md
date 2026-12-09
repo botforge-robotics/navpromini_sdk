@@ -28,8 +28,9 @@ The robot is equipped with **front and rear LED light strips mounted directly on
 | LED Color & Pattern | Robot State | Description & End-User Meaning | Recommended Action |
 |:---|:---|:---|:---|
 | <span style="color:#d32f2f; font-size:1.2em;">●</span> **Solid Red** | **Booting** | Linux OS, onboard computer, and motor controllers are starting up. | Wait ~30 seconds for boot to finish. |
-| <span style="color:#f57c00; font-size:1.2em;">●</span> **Solid Amber / Orange** | **Hotspot (AP Mode)** | No known Wi-Fi network found. Broadcasting setup hotspot: `NavPro-Setup-<id>`. | Open the GUI app and select **Set up a new robot**. |
-| <span style="color:#2e7d32; font-size:1.2em;">●</span> **Solid Green** | **Idle / Ready** | Connected to your local Wi-Fi and ready for operation. SDK API live on port `8090`. | Ready to navigate, dispatch missions, or view the dashboard. |
+| <span style="color:#f57c00; font-size:1.2em;">●</span> **Flashing Amber / Orange** | **Hotspot (AP Mode)** | No known Wi-Fi or wired LAN found. Broadcasting setup hotspot: `NavPro-Setup-<id>`. | Open the GUI app (`Set up a new robot`) or plug in a LAN cable (`10.42.1.1`). |
+| <span style="color:#1976d2; font-size:1.2em;">●</span> **Solid Blue** | **Connecting / Starting** | Joining site Wi-Fi or bringing up navigation sensors (LiDAR / encoders). | Wait a few seconds for Ready state. |
+| <span style="color:#2e7d32; font-size:1.2em;">●</span> **Solid Green** | **Idle / Ready** | Connected to Wi-Fi or wired LAN (`eth0`) and ready for operation on port `8090`. | Ready to navigate, dispatch missions, or view the dashboard. |
 | <span style="color:#00acc1; font-size:1.2em;">●</span> **Pulsing Blue / Cyan** | **Navigating / Mapping** | Active autonomous mission in progress, teleoperation driving, or SLAM mapping. | Robot is in motion. Keep clearance around the AMR. |
 | <span style="color:#43a047; font-size:1.2em;">●</span> **Breathing Green** | **Docked & Charging** | Contacts engaged with charging base; battery is actively replenishing. | Leave on dock until desired battery level is reached. |
 | <span style="color:#ffffff; text-shadow:0 0 3px #555; font-size:1.2em;">●</span> **Bright White** | **Docking in Progress** | Front/rear high-intensity docking illumination active for the AprilTag camera. | Ensure no obstacles block the line-of-sight to the dock. |

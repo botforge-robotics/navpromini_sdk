@@ -12,7 +12,13 @@ http://<robot-ip>:8090/api/v1
 ```
 
 The examples below use `192.168.1.50` — substitute your robot's address. Find it from your
-router's client list, or on the robot itself with `hostname -I`.
+router's client list, the robot's OLED display, or `hostname -I`.
+
+!!! tip "Connecting via Ethernet LAN Cable (Router or Direct `10.42.1.1`)"
+    The SDK listens on `0.0.0.0:8090` over **Wi-Fi**, **AP Hotspot**, and **Ethernet LAN**:
+
+    - **Via Router / Switch (DHCP):** Plug an Ethernet cable between the robot's `eth0` port and your router/switch. It acquires a DHCP address automatically.
+    - **Direct Cable (PC &harr; Robot, No Router):** Plug an Ethernet cable directly between your PC and the robot. After a 5-second DHCP timeout, the robot activates `navpro-eth-direct` at **`10.42.1.1`** and assigns your PC a `10.42.1.x` IP automatically (without changing your PC's Wi-Fi default route). Connect immediately via `export ROBOT="http://10.42.1.1:8090/api/v1"`.
 
 !!! tip "Use the IP, not a `.local` name"
     Robots also answer to `<hostname>.local` over mDNS, but only from the same broadcast

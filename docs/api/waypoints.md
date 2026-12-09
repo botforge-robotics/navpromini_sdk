@@ -271,6 +271,18 @@ curl -s -X DELETE $ROBOT/waypoints/kitchen
 
 ---
 
+### <span class="verb post">POST</span> `/waypoints/save_current`
+
+Captures the robot's current localized `map`-frame pose `(x, y, theta)` and saves it as a named waypoint (rejects targets inside the Dock Zone unless `type` is `"dock"`).
+
+```bash
+curl -s -X POST $ROBOT/waypoints/save_current \
+     -H 'Content-Type: application/json' \
+     -d '{"name": "pickup_1", "type": "waypoint"}'
+```
+
+---
+
 ## Storage
 
 Waypoints persist in a JSON file on the robot, written atomically — a power cut during a

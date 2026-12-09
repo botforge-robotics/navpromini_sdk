@@ -454,6 +454,18 @@ Map-frame points from the robot to the target, for drawing on a UI. The planner
 
 ---
 
+### <span class="verb post">POST</span> `/navigation/goto_compass`
+
+Send a navigation goal with `theta` specified in clockwise-from-North compass bearing degrees (`0° = North`, `90° = East`, `180° = South`, `270° = West`). You can also pass `"use_compass": true` (or `"compass_deg"`) directly to `POST /navigation/goto` or `PUT /dock/pose`.
+
+```bash
+curl -s -X POST $ROBOT/navigation/goto_compass \
+     -H 'Content-Type: application/json' \
+     -d '{"x": 1.5, "y": 2.0, "theta": 90.0}'
+```
+
+---
+
 ## A complete run
 
 ```bash

@@ -378,3 +378,27 @@ Alongside the HTTP image endpoints above, the live map is also published as a st
 ## Where maps live
 
 Maps are stored inside the robot's ROS workspace (`navpromini_mapping/maps`): they are plain `.yaml` + `.pgm` pairs alongside serialized pose graphs.
+
+---
+
+### <span class="verb post">POST</span> `/maps/{name}/postprocess`
+
+Runs occupancy grid cleanup (removes isolated speckles to free space, closes 1-pixel wall gaps, smooths straight walls) and reloads the active `map_server`.
+
+```bash
+curl -s -X POST $ROBOT/maps/workRoom/postprocess
+```
+
+### <span class="verb post">POST</span> `/maps/{name}/rotate`
+
+Rotates a saved map in-place (`{"angle_deg": -35}` or `{"direction": "left" | "right" | "flip"}`), transforming the `.pgm`, `.yaml` (`origin`, `north_yaw`), waypoints, dock/standoff poses, zones, and road network together.
+
+```bash
+curl -s -X POST $ROBOT/maps/workRoom/rotate \
+     -H 'Content-Type: application/json' \
+     -d '{"angle_deg": 90}'
+```
+
+### <span class="verb get">GET</span> / <span class="verb put">PUT</span> `/maps/{name}/grid`
+
+Read raw base64 row-major `uint8` `.pgm` bytes or write edited cells back (`{"data_b64": "..."}` or `{"strokes": [{"cx": 120, "cy": 80, "radius": 3, "occupied": false}]}`) with live `map_server` reload.

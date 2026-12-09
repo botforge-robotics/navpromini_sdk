@@ -121,3 +121,81 @@ The endpoint always returns <span class="status ok">200</span>, including when t
 ```bash
 curl -s $ROBOT/system/health
 ```
+
+---
+
+### <span class="verb get">GET</span> `/system/wifi/status`
+
+Returns Wi-Fi, wired Ethernet (`eth0`), and setup hotspot connectivity state.
+
+```bash
+curl -s $ROBOT/system/wifi/status
+```
+
+```json
+{
+  "connected": true,
+  "ssid": "SiteWiFi",
+  "ip": "192.168.0.127",
+  "interface": "wlan0",
+  "wifi_connected": true,
+  "wifi_ip": "192.168.0.127",
+  "ethernet_connected": true,
+  "ethernet_ip": "10.42.1.1",
+  "hotspot_active": false,
+  "hotspot_ssid": "NavPro-Setup-C2CFE7",
+  "hotspot_ip": "10.42.0.1"
+}
+```
+
+### <span class="verb get">GET</span> `/system/wifi/scan` &amp; <span class="verb post">POST</span> `/system/wifi/connect`
+
+Scan nearby Wi-Fi networks or join a site Wi-Fi network (for example, while connected over wired Ethernet `10.42.1.1`).
+
+```bash
+curl -s $ROBOT/system/wifi/scan
+curl -s -X POST $ROBOT/system/wifi/connect \
+     -H 'Content-Type: application/json' \
+     -d '{"ssid":"SiteWiFi","password":"secret"}'
+```
+
+---
+
+### IMU &amp; Compass Calibration
+
+- **<span class="verb get">GET</span> `/imu/calibrate`** — Poll active calibration stage, progress percentage, sample count, and residual error.
+- **<span class="verb post">POST</span> `/imu/calibrate`** — Start standardized 3-step closed-loop BNO055 calibration (gyro bias, accelerometer level, magnetometer 360° ellipsoid auto-rotation).
+- **<span class="verb post">POST</span> `/imu/calibrate/cancel`** — Cancel active calibration and stop robot rotation immediately.
+
+```bash
+curl -s -X POST $ROBOT/imu/calibrate
+curl -s $ROBOT/imu/calibrate
+```
+
+---
+
+### 15-Day Error &amp; Fault Logs
+
+- **<span class="verb get">GET</span> `/logs?days=15&amp;severity=all&amp;limit=50&amp;page=1`** — Query persistent critical/warning logs (`logs`, `total`, `page`, `total_pages`, `has_more`, `retention_days`), including localization dislocation and sensor watchdogs.
+- **<span class="verb delete">DELETE</span> `/logs`** / **<span class="verb post">POST</span> `/logs/clean`** — Clear all stored fault logs or prune records older than `older_than_days`.
+
+```bash
+curl -s "$ROBOT/logs?page=1&limit=25"
+curl -s -X POST $ROBOT/logs/clean -H 'Content-Type: application/json' -d '{"older_than_days":7}'
+```
+
+---
+
+### Fleet Cloning &amp; Backup
+
+Export and clean-replace maps, waypoints, Dock Zone / keepout zones, road networks, missions, schedules, and motion speeds across robots (excluding per-robot IPs, hardware calibration, and logs):
+
+- **<span class="verb get">GET</span> `/fleet/export`** — Download a SHA-256 verified `.zip` fleet bundle.
+- **<span class="verb post">POST</span> `/fleet/import`** — Import raw `.zip` bytes or `{"zip_b64": "..."}` with atomic rollback on failure.
+- **<span class="verb post">POST</span> `/fleet/master/start`**, **<span class="verb get">GET</span> `/fleet/master/status`**, **<span class="verb post">POST</span> `/fleet/master/stop`** — Start/monitor/stop a 10-minute 4-digit PIN Master cloning session.
+- **<span class="verb post">POST</span> `/fleet/clone/apply`** — Pull bundle from an active Master (`{"code": "1234", "master_ip": "<optional>"}`).
+
+```bash
+curl -s $ROBOT/fleet/export -o navpro_fleet.zip
+curl -s -X POST $ROBOT/fleet/master/start
+```
