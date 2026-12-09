@@ -1111,6 +1111,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#post-waypointssave_current" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /waypoints/save_current
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#storage" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1837,6 +1848,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#post-waypointssave_current" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /waypoints/save_current
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#storage" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2394,6 +2416,13 @@ coordinates around.</p>
 </table>
 <h4 id="example-curl_3">Example (cURL)<a class="headerlink" href="#example-curl_3" title="Link to this section">&para;</a></h4>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>DELETE<span class="w"> </span><span class="nv">$ROBOT</span>/waypoints/kitchen
+</span></code></pre></div>
+<hr />
+<h3 id="post-waypointssave_current"><span class="verb post">POST</span> <code>/waypoints/save_current</code><a class="headerlink" href="#post-waypointssave_current" title="Link to this section">&para;</a></h3>
+<p>Captures the robot's current localized <code>map</code>-frame pose <code>(x, y, theta)</code> and saves it as a named waypoint (rejects targets inside the Dock Zone unless <code>type</code> is <code>"dock"</code>).</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="nv">$ROBOT</span>/waypoints/save_current<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">     </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">     </span>-d<span class="w"> </span><span class="s1">'{"name": "pickup_1", "type": "waypoint"}'</span>
 </span></code></pre></div>
 <hr />
 <h2 id="storage">Storage<a class="headerlink" href="#storage" title="Link to this section">&para;</a></h2>

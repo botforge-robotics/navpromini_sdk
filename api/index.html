@@ -1394,6 +1394,71 @@ Expected output:
 </tr>
 <tr>
 <td><span class="verb get">GET</span></td>
+<td><code>/system/lifecycle</code></td>
+<td>Boot / provisioning / readiness state</td>
+</tr>
+<tr>
+<td><span class="verb get">GET</span></td>
+<td><code>/system/wifi/status</code></td>
+<td>Wi-Fi &amp; wired Ethernet IPs and hotspot status</td>
+</tr>
+<tr>
+<td><span class="verb get">GET</span></td>
+<td><code>/system/wifi/scan</code></td>
+<td>Scan nearby Wi-Fi networks</td>
+</tr>
+<tr>
+<td><span class="verb post">POST</span></td>
+<td><code>/system/wifi/connect</code></td>
+<td>Join a Wi-Fi network &amp; save robot config</td>
+</tr>
+<tr>
+<td><span class="verb get">GET</span></td>
+<td><code>/imu/calibrate</code></td>
+<td>IMU &amp; compass calibration status</td>
+</tr>
+<tr>
+<td><span class="verb post">POST</span></td>
+<td><code>/imu/calibrate</code></td>
+<td>Start 3-step closed-loop IMU calibration</td>
+</tr>
+<tr>
+<td><span class="verb post">POST</span></td>
+<td><code>/imu/calibrate/cancel</code></td>
+<td>Cancel active IMU calibration</td>
+</tr>
+<tr>
+<td><span class="verb get">GET</span></td>
+<td><code>/logs</code></td>
+<td>Query 15-day error &amp; fault logs (paginated)</td>
+</tr>
+<tr>
+<td><span class="verb post">POST</span></td>
+<td><code>/logs/clean</code></td>
+<td>Clear or prune stored error logs</td>
+</tr>
+<tr>
+<td><span class="verb get">GET</span></td>
+<td><code>/fleet/export</code></td>
+<td>Export SHA-256 fleet bundle ZIP</td>
+</tr>
+<tr>
+<td><span class="verb post">POST</span></td>
+<td><code>/fleet/import</code></td>
+<td>Clean-replace import from fleet bundle ZIP</td>
+</tr>
+<tr>
+<td><span class="verb post">POST</span></td>
+<td><code>/fleet/master/start</code></td>
+<td>Start 4-digit PIN Master cloning session</td>
+</tr>
+<tr>
+<td><span class="verb post">POST</span></td>
+<td><code>/fleet/clone/apply</code></td>
+<td>Pull &amp; import bundle from a Master robot</td>
+</tr>
+<tr>
+<td><span class="verb get">GET</span></td>
 <td><code>/state/pose</code></td>
 <td>Position and heading</td>
 </tr>
@@ -1440,7 +1505,7 @@ Expected output:
 <tr>
 <td><span class="verb post">POST</span></td>
 <td><code>/maps</code></td>
-<td>Save the map being built</td>
+<td>Save the map being built (compass-aligned)</td>
 </tr>
 <tr>
 <td><span class="verb get">GET</span></td>
@@ -1458,6 +1523,26 @@ Expected output:
 <td>Switch navigation to this map</td>
 </tr>
 <tr>
+<td><span class="verb post">POST</span></td>
+<td><code>/maps/{name}/postprocess</code></td>
+<td>Run wall smoothing &amp; noise cleanup</td>
+</tr>
+<tr>
+<td><span class="verb post">POST</span></td>
+<td><code>/maps/{name}/rotate</code></td>
+<td>Rotate map, waypoints, zones &amp; routes in place</td>
+</tr>
+<tr>
+<td><span class="verb get">GET</span></td>
+<td><code>/maps/{name}/grid</code></td>
+<td>Read raw PGM occupancy grid (base64)</td>
+</tr>
+<tr>
+<td><span class="verb put">PUT</span></td>
+<td><code>/maps/{name}/grid</code></td>
+<td>Edit map occupancy grid cells</td>
+</tr>
+<tr>
 <td><span class="verb get">GET</span></td>
 <td><code>/waypoints</code></td>
 <td>List waypoints for a map</td>
@@ -1466,6 +1551,11 @@ Expected output:
 <td><span class="verb post">POST</span></td>
 <td><code>/waypoints</code></td>
 <td>Create or replace a waypoint</td>
+</tr>
+<tr>
+<td><span class="verb post">POST</span></td>
+<td><code>/waypoints/save_current</code></td>
+<td>Save current map pose as a named waypoint</td>
 </tr>
 <tr>
 <td><span class="verb get">GET</span></td>
@@ -1480,7 +1570,12 @@ Expected output:
 <tr>
 <td><span class="verb post">POST</span></td>
 <td><code>/navigation/goto</code></td>
-<td>Send a goal</td>
+<td>Send a goal (radians or <code>use_compass</code>)</td>
+</tr>
+<tr>
+<td><span class="verb post">POST</span></td>
+<td><code>/navigation/goto_compass</code></td>
+<td>Send a goal with compass bearing degrees</td>
 </tr>
 <tr>
 <td><span class="verb post">POST</span></td>

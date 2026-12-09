@@ -1763,15 +1763,21 @@
 <td style="text-align: left;">Wait ~30 seconds for boot to finish.</td>
 </tr>
 <tr>
-<td style="text-align: left;"><span style="color:#f57c00; font-size:1.2em;">●</span> <strong>Solid Amber / Orange</strong></td>
+<td style="text-align: left;"><span style="color:#f57c00; font-size:1.2em;">●</span> <strong>Flashing Amber / Orange</strong></td>
 <td style="text-align: left;"><strong>Hotspot (AP Mode)</strong></td>
-<td style="text-align: left;">No known Wi-Fi network found. Broadcasting setup hotspot: <code>NavPro-Setup-&lt;id&gt;</code>.</td>
-<td style="text-align: left;">Open the GUI app and select <strong>Set up a new robot</strong>.</td>
+<td style="text-align: left;">No known Wi-Fi or wired LAN found. Broadcasting setup hotspot: <code>NavPro-Setup-&lt;id&gt;</code>.</td>
+<td style="text-align: left;">Open the GUI app (<code>Set up a new robot</code>) or plug in a LAN cable (<code>10.42.1.1</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span style="color:#1976d2; font-size:1.2em;">●</span> <strong>Solid Blue</strong></td>
+<td style="text-align: left;"><strong>Connecting / Starting</strong></td>
+<td style="text-align: left;">Joining site Wi-Fi or bringing up navigation sensors (LiDAR / encoders).</td>
+<td style="text-align: left;">Wait a few seconds for Ready state.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><span style="color:#2e7d32; font-size:1.2em;">●</span> <strong>Solid Green</strong></td>
 <td style="text-align: left;"><strong>Idle / Ready</strong></td>
-<td style="text-align: left;">Connected to your local Wi-Fi and ready for operation. SDK API live on port <code>8090</code>.</td>
+<td style="text-align: left;">Connected to Wi-Fi or wired LAN (<code>eth0</code>) and ready for operation on port <code>8090</code>.</td>
 <td style="text-align: left;">Ready to navigate, dispatch missions, or view the dashboard.</td>
 </tr>
 <tr>

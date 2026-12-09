@@ -876,6 +876,61 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#get-systemwifistatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /system/wifi/status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get-systemwifiscan-post-systemwificonnect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /system/wifi/scan &amp; POST /system/wifi/connect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imu-compass-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IMU &amp; Compass Calibration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-day-error-fault-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15-Day Error &amp; Fault Logs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fleet-cloning-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fleet Cloning &amp; Backup
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1581,6 +1636,61 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#get-systemwifistatus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /system/wifi/status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get-systemwifiscan-post-systemwificonnect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET /system/wifi/scan &amp; POST /system/wifi/connect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#imu-compass-calibration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IMU &amp; Compass Calibration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-day-error-fault-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15-Day Error &amp; Fault Logs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fleet-cloning-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fleet Cloning &amp; Backup
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1796,6 +1906,63 @@ settles it.</p>
 </table>
 <h4 id="example-curl_1">Example (cURL)<a class="headerlink" href="#example-curl_1" title="Link to this section">&para;</a></h4>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="nv">$ROBOT</span>/system/health
+</span></code></pre></div>
+<hr />
+<h3 id="get-systemwifistatus"><span class="verb get">GET</span> <code>/system/wifi/status</code><a class="headerlink" href="#get-systemwifistatus" title="Link to this section">&para;</a></h3>
+<p>Returns Wi-Fi, wired Ethernet (<code>eth0</code>), and setup hotspot connectivity state.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="nv">$ROBOT</span>/system/wifi/status
+</span></code></pre></div>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">"connected"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">"ssid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SiteWiFi"</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="nt">"ip"</span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.0.127"</span><span class="p">,</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="nt">"interface"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wlan0"</span><span class="p">,</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="nt">"wifi_connected"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span><span class="nt">"wifi_ip"</span><span class="p">:</span><span class="w"> </span><span class="s2">"192.168.0.127"</span><span class="p">,</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">  </span><span class="nt">"ethernet_connected"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">  </span><span class="nt">"ethernet_ip"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10.42.1.1"</span><span class="p">,</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">  </span><span class="nt">"hotspot_active"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">  </span><span class="nt">"hotspot_ssid"</span><span class="p">:</span><span class="w"> </span><span class="s2">"NavPro-Setup-C2CFE7"</span><span class="p">,</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">  </span><span class="nt">"hotspot_ip"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10.42.0.1"</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="get-systemwifiscan-post-systemwificonnect"><span class="verb get">GET</span> <code>/system/wifi/scan</code> &amp; <span class="verb post">POST</span> <code>/system/wifi/connect</code><a class="headerlink" href="#get-systemwifiscan-post-systemwificonnect" title="Link to this section">&para;</a></h3>
+<p>Scan nearby Wi-Fi networks or join a site Wi-Fi network (for example, while connected over wired Ethernet <code>10.42.1.1</code>).</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="nv">$ROBOT</span>/system/wifi/scan
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="nv">$ROBOT</span>/system/wifi/connect<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">     </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">     </span>-d<span class="w"> </span><span class="s1">'{"ssid":"SiteWiFi","password":"secret"}'</span>
+</span></code></pre></div>
+<hr />
+<h3 id="imu-compass-calibration">IMU &amp; Compass Calibration<a class="headerlink" href="#imu-compass-calibration" title="Link to this section">&para;</a></h3>
+<ul>
+<li><strong><span class="verb get">GET</span> <code>/imu/calibrate</code></strong> — Poll active calibration stage, progress percentage, sample count, and residual error.</li>
+<li><strong><span class="verb post">POST</span> <code>/imu/calibrate</code></strong> — Start standardized 3-step closed-loop BNO055 calibration (gyro bias, accelerometer level, magnetometer 360° ellipsoid auto-rotation).</li>
+<li><strong><span class="verb post">POST</span> <code>/imu/calibrate/cancel</code></strong> — Cancel active calibration and stop robot rotation immediately.</li>
+</ul>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="nv">$ROBOT</span>/imu/calibrate
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="nv">$ROBOT</span>/imu/calibrate
+</span></code></pre></div>
+<hr />
+<h3 id="15-day-error-fault-logs">15-Day Error &amp; Fault Logs<a class="headerlink" href="#15-day-error-fault-logs" title="Link to this section">&para;</a></h3>
+<ul>
+<li><strong><span class="verb get">GET</span> <code>/logs?days=15&amp;amp;severity=all&amp;amp;limit=50&amp;amp;page=1</code></strong> — Query persistent critical/warning logs (<code>logs</code>, <code>total</code>, <code>page</code>, <code>total_pages</code>, <code>has_more</code>, <code>retention_days</code>), including localization dislocation and sensor watchdogs.</li>
+<li><strong><span class="verb delete">DELETE</span> <code>/logs</code></strong> / <strong><span class="verb post">POST</span> <code>/logs/clean</code></strong> — Clear all stored fault logs or prune records older than <code>older_than_days</code>.</li>
+</ul>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"</span><span class="nv">$ROBOT</span><span class="s2">/logs?page=1&amp;limit=25"</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="nv">$ROBOT</span>/logs/clean<span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{"older_than_days":7}'</span>
+</span></code></pre></div>
+<hr />
+<h3 id="fleet-cloning-backup">Fleet Cloning &amp; Backup<a class="headerlink" href="#fleet-cloning-backup" title="Link to this section">&para;</a></h3>
+<p>Export and clean-replace maps, waypoints, Dock Zone / keepout zones, road networks, missions, schedules, and motion speeds across robots (excluding per-robot IPs, hardware calibration, and logs):</p>
+<ul>
+<li><strong><span class="verb get">GET</span> <code>/fleet/export</code></strong> — Download a SHA-256 verified <code>.zip</code> fleet bundle.</li>
+<li><strong><span class="verb post">POST</span> <code>/fleet/import</code></strong> — Import raw <code>.zip</code> bytes or <code>{"zip_b64": "..."}</code> with atomic rollback on failure.</li>
+<li><strong><span class="verb post">POST</span> <code>/fleet/master/start</code></strong>, <strong><span class="verb get">GET</span> <code>/fleet/master/status</code></strong>, <strong><span class="verb post">POST</span> <code>/fleet/master/stop</code></strong> — Start/monitor/stop a 10-minute 4-digit PIN Master cloning session.</li>
+<li><strong><span class="verb post">POST</span> <code>/fleet/clone/apply</code></strong> — Pull bundle from an active Master (<code>{"code": "1234", "master_ip": "&lt;optional&gt;"}</code>).</li>
+</ul>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>curl<span class="w"> </span>-s<span class="w"> </span><span class="nv">$ROBOT</span>/fleet/export<span class="w"> </span>-o<span class="w"> </span>navpro_fleet.zip
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="nv">$ROBOT</span>/fleet/master/start
 </span></code></pre></div>
 
 

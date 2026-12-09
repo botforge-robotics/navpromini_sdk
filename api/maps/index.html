@@ -1346,6 +1346,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Where maps live">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#post-mapsnamepostprocess" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /maps/{name}/postprocess
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-mapsnamerotate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /maps/{name}/rotate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-put-mapsnamegrid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET / PUT /maps/{name}/grid
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2355,6 +2394,45 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Where maps live">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#post-mapsnamepostprocess" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /maps/{name}/postprocess
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#post-mapsnamerotate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POST /maps/{name}/rotate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get-put-mapsnamegrid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GET / PUT /maps/{name}/grid
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -3051,6 +3129,19 @@ then activate it for navigation.</p>
 <p>Alongside the HTTP image endpoints above, the live map is also published as a standard ROS topic, <code>/map</code> (<code>nav_msgs/OccupancyGrid</code>, latched QoS). High-frequency clients and RViz can subscribe to <code>/map</code> directly over rosbridge (<code>:9090</code>).</p>
 <h2 id="where-maps-live">Where maps live<a class="headerlink" href="#where-maps-live" title="Link to this section">&para;</a></h2>
 <p>Maps are stored inside the robot's ROS workspace (<code>navpromini_mapping/maps</code>): they are plain <code>.yaml</code> + <code>.pgm</code> pairs alongside serialized pose graphs.</p>
+<hr />
+<h3 id="post-mapsnamepostprocess"><span class="verb post">POST</span> <code>/maps/{name}/postprocess</code><a class="headerlink" href="#post-mapsnamepostprocess" title="Link to this section">&para;</a></h3>
+<p>Runs occupancy grid cleanup (removes isolated speckles to free space, closes 1-pixel wall gaps, smooths straight walls) and reloads the active <code>map_server</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="nv">$ROBOT</span>/maps/workRoom/postprocess
+</span></code></pre></div>
+<h3 id="post-mapsnamerotate"><span class="verb post">POST</span> <code>/maps/{name}/rotate</code><a class="headerlink" href="#post-mapsnamerotate" title="Link to this section">&para;</a></h3>
+<p>Rotates a saved map in-place (<code>{"angle_deg": -35}</code> or <code>{"direction": "left" | "right" | "flip"}</code>), transforming the <code>.pgm</code>, <code>.yaml</code> (<code>origin</code>, <code>north_yaw</code>), waypoints, dock/standoff poses, zones, and road network together.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>curl<span class="w"> </span>-s<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="nv">$ROBOT</span>/maps/workRoom/rotate<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">     </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">     </span>-d<span class="w"> </span><span class="s1">'{"angle_deg": 90}'</span>
+</span></code></pre></div>
+<h3 id="get-put-mapsnamegrid"><span class="verb get">GET</span> / <span class="verb put">PUT</span> <code>/maps/{name}/grid</code><a class="headerlink" href="#get-put-mapsnamegrid" title="Link to this section">&para;</a></h3>
+<p>Read raw base64 row-major <code>uint8</code> <code>.pgm</code> bytes or write edited cells back (<code>{"data_b64": "..."}</code> or <code>{"strokes": [{"cx": 120, "cy": 80, "radius": 3, "occupied": false}]}</code>) with live <code>map_server</code> reload.</p>
 
 
 

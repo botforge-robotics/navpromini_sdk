@@ -1570,7 +1570,15 @@
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>http://&lt;robot-ip&gt;:8090/api/v1
 </span></code></pre></div>
 <p>The examples below use <code>192.168.1.50</code> — substitute your robot's address. Find it from your
-router's client list, or on the robot itself with <code>hostname -I</code>.</p>
+router's client list, the robot's OLED display, or <code>hostname -I</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Connecting via Ethernet LAN Cable (Router or Direct <code>10.42.1.1</code>)</p>
+<p>The SDK listens on <code>0.0.0.0:8090</code> over <strong>Wi-Fi</strong>, <strong>AP Hotspot</strong>, and <strong>Ethernet LAN</strong>:</p>
+<ul>
+<li><strong>Via Router / Switch (DHCP):</strong> Plug an Ethernet cable between the robot's <code>eth0</code> port and your router/switch. It acquires a DHCP address automatically.</li>
+<li><strong>Direct Cable (PC &harr; Robot, No Router):</strong> Plug an Ethernet cable directly between your PC and the robot. After a 5-second DHCP timeout, the robot activates <code>navpro-eth-direct</code> at <strong><code>10.42.1.1</code></strong> and assigns your PC a <code>10.42.1.x</code> IP automatically (without changing your PC's Wi-Fi default route). Connect immediately via <code>export ROBOT="http://10.42.1.1:8090/api/v1"</code>.</li>
+</ul>
+</div>
 <div class="admonition tip">
 <p class="admonition-title">Use the IP, not a <code>.local</code> name</p>
 <p>Robots also answer to <code>&lt;hostname&gt;.local</code> over mDNS, but only from the same broadcast
