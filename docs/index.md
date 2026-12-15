@@ -26,7 +26,7 @@ hide:
 [:material-api: REST API Reference](api/index.md){ .md-button }
 [:material-lightning-bolt: Interactive OpenAPI Spec](reference.html){ .md-button }
 [:material-robot: Python SDK &amp; MCP](clients.md){ .md-button }
-<span class="npm-version-chip">Release <strong>v1.0.0</strong> &bull; API <strong>v1</strong></span>
+<span class="npm-version-chip">Release <strong>v2.5.0</strong> &bull; API <strong>v1</strong></span>
 </div>
 
 </div>

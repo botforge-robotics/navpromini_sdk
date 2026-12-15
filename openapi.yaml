@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: NavProMini SDK API
-  version: "1.0.0"
+  version: "2.5.0"
   summary: HTTP + WebSocket control and telemetry API for the NavProMini AMR.
   description: |
     Control and observe a NavProMini robot over plain HTTP — no ROS knowledge,
@@ -399,7 +399,7 @@ paths:
                     additionalProperties: { type: [boolean, string] }
               example:
                 robot: { name: navpromini, serial: "46884ab7aa441027", hostname: navpromini }
-                sdk_version: "1.0.0"
+                sdk_version: "2.5.0"
                 api_version: v1
                 ros_distro: jazzy
                 model: NavProMini

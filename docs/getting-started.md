@@ -45,7 +45,7 @@ curl -s $ROBOT/system/info
 ```json
 {
   "robot": { "name": "navpromini", "serial": "46884ab7aa441027", "hostname": "navpromini" },
-  "sdk_version": "1.0.0",
+  "sdk_version": "2.5.0",
   "api_version": "v1",
   "ros_distro": "jazzy",
   "model": "NavProMini",
